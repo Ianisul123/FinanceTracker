@@ -1,0 +1,193 @@
+﻿@page
+@using System.Linq
+@model FinanceTracker.Pages.SavingsModel
+@{
+    ViewData["Title"] = "Savings Goals";
+}
+
+<div class="expenses-page">
+    <h2 class="page-title">Savings Goals</h2>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        var isError =
+        Model.StatusMessage.Contains("failed", StringComparison.OrdinalIgnoreCase)
+        || Model.StatusMessage.Contains("required", StringComparison.OrdinalIgnoreCase)
+        || Model.StatusMessage.Contains("not found", StringComparison.OrdinalIgnoreCase)
+        || Model.StatusMessage.Contains("completed", StringComparison.OrdinalIgnoreCase);
+
+        <div class="card" style="border:1px solid #ececf5;">
+            <p class="@(isError ? "val-summary" : "")">@Model.StatusMessage</p>
+        </div>
+        <br />
+    }
+
+    @{
+        var activeGoals = Model.Goals.Where(g => !g.IsCompleted).ToList();
+        var completedGoals = Model.Goals.Where(g => g.IsCompleted).ToList();
+        var allCompleted = Model.Goals.Count > 0 && activeGoals.Count == 0;
+    }
+
+    <div class="expenses-layout">
+        <section class="card">
+            <h3 class="card-title">Create goal</h3>
+
+            <form method="post" asp-page-handler="Create" class="form-grid">
+                <div class="field">
+                    <label>Name</label>
+                    <input asp-for="CreateGoal.Name" class="control" placeholder="e.g. New Laptop" />
+                    <span asp-validation-for="CreateGoal.Name" class="val"></span>
+                </div>
+
+                <div class="field">
+                    <label>Target amount</label>
+                    <input asp-for="CreateGoal.TargetAmount" class="control" />
+                    <span asp-validation-for="CreateGoal.TargetAmount" class="val"></span>
+                </div>
+
+                <div class="field">
+                    <label>Deadline</label>
+                    <input asp-for="CreateGoal.Deadline" type="date" class="control" />
+                    <span asp-validation-for="CreateGoal.Deadline" class="val"></span>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-primary">Create</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3 class="card-title">Add funds</h3>
+
+            @if (Model.Goals.Count == 0)
+            {
+                <p class="muted">Create a goal first (Premium required).</p>
+            }
+            else if (allCompleted)
+            {
+                <p class="muted" style="font-weight:600;">All goals are completed 🎉</p>
+            }
+            else
+            {
+                <form method="post" asp-page-handler="AddFunds" class="form-grid">
+                    <div class="field">
+                        <label>Goal</label>
+                        <select asp-for="AddFunds.GoalId" class="control" required>
+                            <option value="">-- Select a goal --</option>
+                            @foreach (var g in activeGoals)
+                            {
+                                <option value="@g.ID">@g.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="AddFunds.GoalId" class="val"></span>
+                    </div>
+
+                    <div class="field">
+                        <label>Amount</label>
+                        <input asp-for="AddFunds.Amount" class="control" />
+                        <span asp-validation-for="AddFunds.Amount" class="val"></span>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn-primary">Add</button>
+                    </div>
+                </form>
+            }
+        </section>
+    </div>
+
+    <section class="card">
+        <details>
+            <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">
+                Active goals (@activeGoals.Count)
+            </summary>
+
+            <div style="margin-top:12px;">
+                @if (activeGoals.Count == 0)
+                {
+                    <p class="muted">No active goals.</p>
+                }
+                else
+                {
+                    <div class="transaction-list">
+                        @foreach (var g in activeGoals)
+                        {
+                            var pct = g.ProgressPercent();
+                            <div style="padding:10px 0; border-bottom:1px solid #eee;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <div>
+                                        <strong>@g.Name</strong>
+                                        <div class="muted">Deadline: @g.Deadline.ToString("yyyy-MM-dd")</div>
+                                    </div>
+                                    <div style="text-align:right;">
+                                        <div>
+                                            <strong>@g.CurrentAmount.ToString("F2")</strong> / @g.TargetAmount.ToString("F2")
+                                        </div>
+                                        <div class="muted">@pct.ToString("F0")%</div>
+                                    </div>
+                                </div>
+
+                                <div style="height:10px; background:#eee; border-radius:999px; margin-top:8px; overflow:hidden;">
+                                    <div style="height:10px; width:@pct.ToString("F0")%; background:#2f2fff;"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </details>
+    </section>
+
+
+    <section class="card">
+        <details>
+            <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">
+                Completed goals (history) (@completedGoals.Count)
+            </summary>
+
+            <div style="margin-top:12px;">
+                @if (completedGoals.Count == 0)
+                {
+                    <p class="muted">No completed goals yet.</p>
+                }
+                else
+                {
+                    <div class="transaction-list">
+                        @foreach (var g in completedGoals)
+                        {
+                            <div style="padding:10px 0; border-bottom:1px solid #eee;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <div>
+                                        <strong>@g.Name</strong>
+                                        <div class="muted">Deadline: @g.Deadline.ToString("yyyy-MM-dd")</div>
+                                        <div class="muted">
+                                            Completed:
+                                            @(g.CompletedAt is null ? "-" : g.CompletedAt.Value.ToString("yyyy-MM-dd"))
+                                        </div>
+                                    </div>
+
+                                    <div style="text-align:right;">
+                                        <div>
+                                            <strong>@g.TargetAmount.ToString("F2")</strong> / @g.TargetAmount.ToString("F2")
+                                        </div>
+                                        <div style="font-weight:700; color:#0a7a2b;">Completed ✅</div>
+                                    </div>
+                                </div>
+
+                                <div style="height:10px; background:#eee; border-radius:999px; margin-top:8px; overflow:hidden;">
+                                    <div style="height:10px; width:100%; background:#0a7a2b;"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </details>
+    </section>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

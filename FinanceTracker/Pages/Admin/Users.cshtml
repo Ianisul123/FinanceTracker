@@ -1,0 +1,79 @@
+﻿@page
+@model FinanceTracker.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Admin - Users";
+}
+
+<h2>Admin - Users</h2>
+
+@if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+{
+    <div class="alert">@Model.StatusMessage</div>
+}
+
+<table style="width:100%; border-collapse:collapse;">
+    <thead>
+        <tr style="text-align:left; border-bottom:1px solid #eee;">
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Plan</th>
+            <th>PremiumUntil</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var u in Model.Users)
+        {
+            <tr style="border-bottom:1px solid #f0f0f0;">
+                <form method="post" asp-page-handler="Update">
+                    <input type="hidden" name="targetUserId" value="@u.Id" />
+
+                    <td>@u.Id</td>
+                    <td>@u.Name</td>
+                    <td>@u.Email</td>
+
+                    <td>
+                    <select name="plan">
+                        @if (u.Plan == "Free")
+                        {
+                            <option value="Free" selected>Free</option>
+                            <option value="Premium">Premium</option>
+                        }
+                        else
+                        {
+                            <option value="Free">Free</option>
+                            <option value="Premium" selected>Premium</option>
+                        }
+                    </select>
+
+                    </td>
+
+                    <td>@(u.PremiumUntil?.ToString("yyyy-MM-dd") ?? "-")</td>
+
+                    <td>
+                    <select name="role">
+                        @if (u.Role == "User")
+                        {
+                            <option value="User" selected>User</option>
+                            <option value="Admin">Admin</option>
+                        }
+                        else
+                        {
+                            <option value="User">User</option>
+                            <option value="Admin" selected>Admin</option>
+                        }
+                    </select>
+
+                    </td>
+
+                    <td>
+                        <button type="submit" class="btn-primary">Save</button>
+                    </td>
+                </form>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,50 @@
+﻿# Build files
+bin/
+obj/
+TestResults/
+coverage/
+publish/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.local.json
+appsettings.Local.json
+appsettings.Development.json
+appsettings.Production.json
+
+# Deployment
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+*.publishsettings
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.bak
+
+# Certificates
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/

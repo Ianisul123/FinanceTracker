@@ -1,0 +1,84 @@
+﻿@page
+@model FinanceTracker.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Create your account";
+    ViewData["HideSidebar"] = true; 
+}
+
+<link rel="stylesheet" href="~/css/register.css" />
+
+<main class="reg-wrap">
+    <section class="reg-left">
+        <h1>
+            Welcome to<br />
+            <span>our community</span>
+        </h1>
+
+        <p class="lead">
+            Join thousands of users who trust us with their journey.
+            Create your account in seconds and unlock amazing features.
+        </p>
+
+        <ul class="benefits">
+            <li>
+                <span class="ic">✔</span>
+                <div>
+                    <h4>Fast & Secure</h4>
+                    <p>Your data is protected with enterprise-grade security</p>
+                </div>
+            </li>
+            <li>
+                <span class="ic">⚡</span>
+                <div>
+                    <h4>Lightning Fast</h4>
+                    <p>Get started in under 30 seconds with our streamlined process</p>
+                </div>
+            </li>
+            <li>
+                <span class="ic">🔗</span>
+                <div>
+                    <h4>Join the Community</h4>
+                    <p>Connect with like-minded individuals from around the world</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section class="reg-card">
+        <header>
+            <h2>Create your account</h2>
+            <p>Enter your details below to get started</p>
+        </header>
+
+        <div asp-validation-summary="All" class="val-summary"></div>
+
+        <form method="post" class="reg-form" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="field">
+                <label asp-for="Name">Full Name</label>
+                <input asp-for="Name" autocomplete="name" />
+                <span asp-validation-for="Name" class="val"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Email">Email Address</label>
+                <input asp-for="Email" type="email" autocomplete="email" />
+                <span asp-validation-for="Email" class="val"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" type="password" autocomplete="new-password" />
+                <small>Must be at least 8 characters long</small>
+                <span asp-validation-for="Password" class="val"></span>
+            </div>
+
+            <button type="submit" class="primary-btn">Create Account</button>
+
+            <p class="foot">
+                Already have an account? <a asp-page="/Login">Sign in</a>
+            </p>
+        </form>
+    </section>
+</main>

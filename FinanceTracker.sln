@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35828.75
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceTracker", "FinanceTracker\FinanceTracker.csproj", "{E1CDE278-55A9-4A9E-A088-01F4F00A2450}"
+	ProjectSection(ProjectDependencies) = postProject
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED} = {86176F1C-2A2F-47F2-A522-8474AF6033ED}
+		{BF93437C-2A78-43AE-9AEE-684C67069A62} = {BF93437C-2A78-43AE-9AEE-684C67069A62}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceTracker.Tests", "FinanceTracker.Tests\FinanceTracker.Tests.csproj", "{B0BFF633-2275-42CF-A801-D2BE2C86CBE8}"
+	ProjectSection(ProjectDependencies) = postProject
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED} = {86176F1C-2A2F-47F2-A522-8474AF6033ED}
+		{BF93437C-2A78-43AE-9AEE-684C67069A62} = {BF93437C-2A78-43AE-9AEE-684C67069A62}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Model", "Model\Model.csproj", "{86176F1C-2A2F-47F2-A522-8474AF6033ED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAL", "DAL\DAL.csproj", "{9D72D781-EBF4-4291-AEAD-D0F085204E4E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED} = {86176F1C-2A2F-47F2-A522-8474AF6033ED}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BLL", "BLL\BLL.csproj", "{BF93437C-2A78-43AE-9AEE-684C67069A62}"
+	ProjectSection(ProjectDependencies) = postProject
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED} = {86176F1C-2A2F-47F2-A522-8474AF6033ED}
+		{9D72D781-EBF4-4291-AEAD-D0F085204E4E} = {9D72D781-EBF4-4291-AEAD-D0F085204E4E}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E1CDE278-55A9-4A9E-A088-01F4F00A2450}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1CDE278-55A9-4A9E-A088-01F4F00A2450}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1CDE278-55A9-4A9E-A088-01F4F00A2450}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1CDE278-55A9-4A9E-A088-01F4F00A2450}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0BFF633-2275-42CF-A801-D2BE2C86CBE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0BFF633-2275-42CF-A801-D2BE2C86CBE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0BFF633-2275-42CF-A801-D2BE2C86CBE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0BFF633-2275-42CF-A801-D2BE2C86CBE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86176F1C-2A2F-47F2-A522-8474AF6033ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D72D781-EBF4-4291-AEAD-D0F085204E4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D72D781-EBF4-4291-AEAD-D0F085204E4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D72D781-EBF4-4291-AEAD-D0F085204E4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D72D781-EBF4-4291-AEAD-D0F085204E4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BF93437C-2A78-43AE-9AEE-684C67069A62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF93437C-2A78-43AE-9AEE-684C67069A62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF93437C-2A78-43AE-9AEE-684C67069A62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF93437C-2A78-43AE-9AEE-684C67069A62}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D895B5BF-7700-402F-8BFD-489A25EA25B9}
+	EndGlobalSection
+EndGlobal

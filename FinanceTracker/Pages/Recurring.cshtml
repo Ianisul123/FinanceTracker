@@ -1,0 +1,112 @@
+﻿@page
+@model FinanceTracker.Pages.RecurringModel
+@{
+    ViewData["Title"] = "Recurring Expenses";
+}
+
+<div class="expenses-page">
+    <h2 class="page-title">Recurring Expenses</h2>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        var isError =
+        Model.StatusMessage.Contains("failed", StringComparison.OrdinalIgnoreCase)
+        || Model.StatusMessage.Contains("required", StringComparison.OrdinalIgnoreCase)
+        || Model.StatusMessage.Contains("not found", StringComparison.OrdinalIgnoreCase);
+
+        <div class="card" style="border:1px solid #ececf5;">
+            <p class="@(isError ? "val-summary" : "")">@Model.StatusMessage</p>
+        </div>
+        <br />
+    }
+
+    <div class="expenses-layout">
+
+        <section class="card">
+            <h3 class="card-title">Create recurring expense</h3>
+
+            <form method="post" asp-page-handler="Create" class="form-grid">
+                <div class="field">
+                    <label>Name</label>
+                    <input asp-for="Input.Name" class="control" placeholder="e.g. Netflix" />
+                    <span asp-validation-for="Input.Name" class="val"></span>
+                </div>
+
+                <div class="field">
+                    <label>Amount</label>
+                    <input asp-for="Input.Amount" type="number" step="0.01" class="control" />
+                    <span asp-validation-for="Input.Amount" class="val"></span>
+                </div>
+
+                <div class="field">
+                    <label>Frequency</label>
+                    <input asp-for="Input.Frequency" class="control" placeholder="Monthly / Weekly / Daily / Every:10" />
+                    <div class="muted" style="margin-top:6px;">
+                        Custom example: <strong>Every:10</strong> (every 10 days)
+                    </div>
+                    <span asp-validation-for="Input.Frequency" class="val"></span>
+                </div>
+
+                <div class="field">
+                    <label>Next due date</label>
+                    <input asp-for="Input.NextDueDate" type="date" class="control" />
+                    <span asp-validation-for="Input.NextDueDate" class="val"></span>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-primary full">Create</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3 class="card-title">Info</h3>
+            <p class="muted">
+                Recurring expenses are automatically added to your Transactions page when they become due.
+                Generated transactions use category <strong>Recurring</strong>.
+            </p>
+        </section>
+
+    </div>
+
+    <section class="card">
+        <details open>
+            <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">
+                Your recurring expenses (@Model.Recurring.Count)
+            </summary>
+
+            <div style="margin-top:12px;">
+                @if (Model.Recurring.Count == 0)
+                {
+                    <p class="muted">No recurring expenses yet.</p>
+                }
+                else
+                {
+                    <div class="transaction-list">
+                        @foreach (var r in Model.Recurring)
+                        {
+                            <div class="transaction-row">
+                                <div>
+                                    <strong>@r.Name</strong>
+                                    <div class="muted">
+                                        @r.Amount.ToString("F2") · @r.Frequency · Next: @(r.NextDueDate?.ToString("yyyy-MM-dd") ?? "-")
+                                    </div>
+                                </div>
+
+                                <div class="transaction-right">
+                                    <form method="post" asp-page-handler="Delete" asp-route-id="@r.ID" style="display:inline">
+                                        <button type="submit" class="icon-btn" title="Delete">🗑️</button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </details>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

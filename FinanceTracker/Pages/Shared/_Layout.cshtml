@@ -1,0 +1,74 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Finance Tracker</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body class="@(ViewData["HideSidebar"] as bool? == true ? "no-scroll" : "")">
+    @if (ViewData["HideSidebar"] as bool? == true)
+    {
+        <main class="content content-full">
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <div class="layout">
+            <aside class="sidebar">
+                <h1>FinanceTracker</h1>
+
+                @{
+                    var name = HttpContextAccessor.HttpContext?.Session.GetString("UserName");
+                    var role = HttpContextAccessor.HttpContext?.Session.GetString("UserRole"); 
+                }
+
+                <ul>
+                    <li><a asp-page="/Dashboard">Dashboard</a></li>
+                    <li><a asp-page="/Transactions">Expenses</a></li>
+                    <li><a asp-page="/Analytics">Analytics</a></li>
+                    <li><a asp-page="/Recurring">Recurring</a></li>
+                    <li><a asp-page="/Savings">Savings Goals</a></li>
+                    <li><a asp-page="/Subscription">Subscription</a></li>
+
+                    @* Admin link visible only for Admins *@
+                    @if (role == "Admin")
+                    {
+                        <li><a asp-page="/Admin/Users">Admin</a></li>
+                    }
+                </ul>
+
+                <hr />
+
+                @if (!string.IsNullOrEmpty(name))
+                {
+                    <div class="user-info">
+                        <p>Hello, <strong>@name</strong></p>
+
+                        <form method="post" asp-page="/Logout">
+                            <button type="submit" class="btn-logout">Logout</button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="auth-links">
+                        <a asp-page="/Login">Login</a> |
+                        <a asp-page="/Register">Register</a>
+                    </div>
+                }
+            </aside>
+
+            <main class="content">
+                @RenderBody()
+            </main>
+        </div>
+    }
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

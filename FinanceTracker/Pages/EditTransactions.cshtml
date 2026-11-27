@@ -1,0 +1,28 @@
+﻿@page "{id:int}"
+@model FinanceTracker.Pages.EditTransactionModel
+
+<h2>Edit Expense</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Input.Id" />
+
+    <label>Name</label>
+    <input asp-for="Input.Name" />
+
+    <label>Amount</label>
+    <input asp-for="Input.Amount" />
+
+    <label>Category</label>
+    <input asp-for="Input.Category" />
+
+    <label>Date</label>
+    <input asp-for="Input.Date" type="date" />
+
+    <label>Type</label>
+    <select asp-for="Input.Type">
+        <option value="Expense">Expense</option>
+        <option value="Income">Income</option>
+    </select>
+
+    <button type="submit">Save Changes</button>
+</form>

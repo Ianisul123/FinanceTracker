@@ -1,0 +1,189 @@
+﻿@page
+@model FinanceTracker.Pages.TransactionsModel
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+<div class="expenses-page">
+
+    <h2 class="page-title">Expenses</h2>
+
+    <div class="expenses-layout">
+
+        <section class="card">
+            <h3 class="card-title">Filter</h3>
+
+            <form method="get" class="form-grid">
+                <div class="field">
+                    <label>Type</label>
+                    <select asp-for="Type" class="control">
+                        <option value="All">All</option>
+                        <option value="Expense">Expense</option>
+                        <option value="Income">Income</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Category</label>
+                    <select asp-for="Category"
+                            asp-items="Model.CategoryOptions"
+                            class="control">
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>From</label>
+                    <input asp-for="From" type="date" class="control" />
+                </div>
+
+                <div class="field">
+                    <label>To</label>
+                    <input asp-for="To" type="date" class="control" />
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-primary">Apply</button>
+                    <a asp-page="./Transactions" class="btn-secondary">Reset</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h3 class="card-title">Add Expense</h3>
+
+            <form method="post" asp-page-handler="Add" class="form-grid">
+                <div class="field">
+                    <label>Expense Name</label>
+                    <input asp-for="Input.Name" class="control" placeholder="e.g. Netflix Subscription" />
+                    <span asp-validation-for="Input.Name"></span>
+                </div>
+
+                <div class="field">
+                    <label>Amount</label>
+                    <input asp-for="Input.Amount" class="control" />
+                    <span asp-validation-for="Input.Amount"></span>
+                </div>
+
+                <div class="field">
+                    <label>Category</label>
+                    <select asp-for="Input.Category" class="control">
+                        <option>Food</option>
+                        <option>Transport</option>
+                        <option>Entertainment</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Date</label>
+                    <input asp-for="Input.Date" type="date" class="control" />
+                </div>
+
+                <div class="field">
+                    <label>Type</label>
+                    <select asp-for="Input.Type" class="control">
+                        <option value="Expense">Expense</option>
+                        <option value="Income">Income</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-primary full">Add Expense</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <section class="card">
+        <details>
+            <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">
+                Recent Transactions (@Model.RecentTransactions.Count)
+            </summary>
+
+            <div style="margin-top:12px;">
+                @if (Model.RecentTransactions.Count == 0)
+                {
+                    <p class="muted">No expenses found.</p>
+                }
+                else
+                {
+                    <div class="transaction-list">
+                        @foreach (var t in Model.RecentTransactions)
+                        {
+                            <div class="transaction-row">
+                                <div>
+                                    <strong>@t.Name</strong>
+                                    <div class="muted">
+                                        @t.Date.ToString("yyyy-MM-dd") · @t.Category · @t.Type
+                                    </div>
+                                </div>
+
+                                <div class="transaction-right">
+                                    <span class="amount">@t.Amount.ToString("F2")</span>
+
+                                    <a asp-page="/EditTransactions"
+                                       asp-route-id="@t.Id"
+                                       class="icon-btn"
+                                       title="Edit">✏️</a>
+
+                                    <form method="post"
+                                          asp-page-handler="Delete"
+                                          asp-route-id="@t.Id"
+                                          id="deleteForm-@t.Id"
+                                          style="display:inline">
+                                        <button type="button"
+                                                class="icon-btn"
+                                                onclick="confirmDelete(@t.Id, '@t.Name')">
+                                            🗑️
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </details>
+    </section>
+
+
+    <section class="card">
+        <details>
+            <summary style="cursor:pointer; font-weight:700; font-size:1.1rem;">
+                Totals per category (@Model.TotalsPerCategory.Count)
+            </summary>
+
+            <div style="margin-top:12px;">
+                @if (Model.TotalsPerCategory.Count == 0)
+                {
+                    <p class="muted">-</p>
+                }
+                else
+                {
+                    <div class="totals-list">
+                        @foreach (var row in Model.TotalsPerCategory)
+                        {
+                            <div class="transaction-row">
+                                <span>@row.Category</span>
+                                <strong>@row.Total.ToString("F2")</strong>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </details>
+    </section>
+
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function confirmDelete(id, name) {
+            if (confirm('Are you sure you want to delete "' + name + '"?')) {
+                document.getElementById('deleteForm-' + id).submit();
+            }
+        }
+    </script>
+}

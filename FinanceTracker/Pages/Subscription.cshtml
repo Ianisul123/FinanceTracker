@@ -1,0 +1,79 @@
+﻿@page
+@model FinanceTracker.Pages.SubscriptionModel
+@using FinanceTracker.Domain.Models.Model
+@{
+    ViewData["Title"] = "Subscription";
+}
+
+<div class="subs-page">
+
+    <div class="subs-hero">
+        <h1>Subscription Plans</h1>
+        <p>Choose the plan that fits your needs</p>
+
+    @if (Model.CurrentPlan == SubscriptionPlan.Premium && Model.PremiumUntil != null)
+    {
+        <p style="margin-top:10px; color:#444;">
+            <strong>Premium active until:</strong>
+            @Model.PremiumUntil.Value.ToString("dd MMM yyyy")
+        </p>
+    }
+    </div>
+
+    <div class="subs-grid2">
+        <div class="plan-card">
+            @if (Model.CurrentPlan == SubscriptionPlan.Free)
+            {
+                <div class="plan-tag">Current Plan</div>
+            }
+
+            <div class="plan-title">Free</div>
+            <div class="plan-desc">For tracking daily spending and staying organized.</div>
+
+            <ul class="plan-features">
+                <li><span class="tick">✓</span> Expense management</li>
+                <li><span class="tick">✓</span> Filtering and monthly view</li>
+            </ul>
+
+            <div class="plan-cta">
+                <button class="plan-btn btn-disabled" disabled>Current Plan</button>
+            </div>
+        </div>
+
+        <div class="plan-card premium">
+            @if (Model.CurrentPlan != SubscriptionPlan.Premium)
+            {
+                <div class="plan-tag">Recommended</div>
+            }
+            else
+            {
+                <div class="plan-tag">Current Plan</div>
+            }
+
+            <div class="plan-title">Premium</div>
+            <div class="plan-desc">Unlock advanced features to plan and automate your finances.</div>
+
+            <ul class="plan-features">
+                <li><span class="tick">✓</span> All Free features</li>
+                <li><span class="tick">✓</span> Savings goals</li>
+                <li><span class="tick">✓</span> Recurring expenses</li>
+                <li><span class="tick">✓</span> Advanced analytics</li>
+            </ul>
+
+            <div class="plan-cta">
+                <form method="post">
+                    <button class="plan-btn btn-premium" asp-page-handler="Upgrade" type="submit">
+                        @(Model.CurrentPlan == SubscriptionPlan.Premium ? "Renew Premium" : "Upgrade to Premium")
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="subs-cancel">
+        <form method="post">
+            <button asp-page-handler="Cancel" type="submit">Cancel</button>
+        </form>
+    </div>
+</div>
